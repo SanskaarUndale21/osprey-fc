@@ -28,7 +28,9 @@ Two tracks on the same layer cannot cross, so one of them dives through a via to
 
 ## Four layers
 
-The inner layers are ground and 3.3 V. Each ground pad needs only one short track and a via.
+![layers](../docs/images/layer_sandwich.png)
+
+The inner layers are ground and 3.3 V. [More about the layers](../docs/layers.md). Each ground pad needs only one short track and a via.
 
 Look closely at the picture: the small dots spread over the board join the ground areas on all layers.
 

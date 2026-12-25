@@ -4,10 +4,11 @@ This board has never been manufactured. Treat it as a prototype.
 
 ## Check first
 
-1. Compare each part's pin numbering with its current datasheet, especially U2, U3, U5, U6 and Q1.
+1. Read the [datasheet review](design.md#datasheet-review-december-2026). If you replace a part, repeat that check for it.
 2. Confirm that the parts are in stock. `fab/parts.csv` lists them. Capacitors and resistors are given by value and size only.
 3. Upload `fab/gerbers.zip` to the manufacturer's viewer and look at every layer. Layer order: top, GND, PWR, bottom.
-4. Check part rotations in the assembly preview. Manufacturers use different conventions from KiCad.
+4. Compare the pin order of your speed controller, receiver and GPS cables with the names printed on the back of the board. A swapped battery and ground wire destroys it.
+5. Check part rotations in the assembly preview. Manufacturers use different conventions from KiCad.
 
 The board uses 0.15 mm spacing, 0.16 mm tracks and 0.25 mm holes.
 

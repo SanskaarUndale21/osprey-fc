@@ -21,9 +21,21 @@
 
 ## Status
 
-The design is complete and passes every automated check: electrical rules, design rules with 0 errors, all 66 parts matching between schematic and board, and 16 project-specific checks. Manufacturing files are generated.
+The design is complete and passes every automated check: electrical rules, design rules with 0 errors, all 67 parts matching between schematic and board, and 23 project-specific checks. The chips' pins and ratings were also [compared with their datasheets](docs/design.md#datasheet-review-december-2026). Manufacturing files are generated.
 
 **It has not been built or powered on, and there is no firmware yet.** Have an experienced person review it before ordering, and read [before you build one](docs/building.md).
+
+## How it works
+
+![blocks](docs/images/blocks.png)
+
+New to this? Start here:
+
+1. **[The circuit, piece by piece](docs/circuit.md)**: every part, in plain words
+2. **[The four layers](docs/layers.md)**: what is inside the board
+3. **[Circuit board design, from zero](learn/README.md)**: nine short lessons
+
+![board map](docs/images/board_map.png)
 
 ## Schematic
 
@@ -36,6 +48,8 @@ The design is complete and passes every automated check: electrical rules, desig
 | Top | Bottom |
 |---|---|
 | ![top](docs/images/board_top.png) | ![bottom](docs/images/board_bottom.png) |
+
+![layers](docs/images/layer_sandwich.png)
 
 Layout choices, explained in [design notes](docs/design.md):
 
@@ -65,7 +79,7 @@ A tray and lid held by four M3 screws, with openings for each connector and the 
 Signal tracks were routed with the open-source autorouter [Freerouting](https://github.com/freerouting/freerouting); its result is stored in `generator/routing.ses`. Ground and 3.3 V connections are placed by the generator.
 
 ```bash
-make check     # electrical rules, design rules, 16 board checks
+make check     # electrical rules, design rules, 23 board checks
 make fab       # Gerbers, drill files, parts list, placement file
 make board     # rebuild schematic and board from the generator
 make case      # printable case

@@ -16,6 +16,8 @@ A **schematic** shows what connects to what. It says nothing about where parts s
 
 Find the ESC connector. Follow `M1` to a resistor, then `M1_MCU` to the processor. Which pin does it reach? (IO4, pin 4 of the module.)
 
+For a tour of every block, see [the circuit, piece by piece](../docs/circuit.md).
+
 ## Nets
 
 A set of connected points is a **net**. This board has 49. Everything in board design is about making each net a physical connection without touching any other.

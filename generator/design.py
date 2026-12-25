@@ -50,8 +50,8 @@ R("R2", "5.1k", "CC2", "GND")
 # ---------------------------------------------------------------- power
 section("Power input", "Battery (2S to 4S) or USB, whichever is higher. D3 clamps motor spikes.")
 SMA = "Diode_SMD:D_SMA"
-add("D1", "Device:D_Schottky", "SS34", SMA, {1: "VIN", 2: "VBAT"}, "SS34")
-add("D2", "Device:D_Schottky", "SS34", SMA, {1: "VIN", 2: "VBUS"}, "SS34")
+add("D1", "Device:D_Schottky", "B340A", SMA, {1: "VIN", 2: "VBAT"}, "B340A-13-F")
+add("D2", "Device:D_Schottky", "B340A", SMA, {1: "VIN", 2: "VBUS"}, "B340A-13-F")
 add("D3", "Device:D_Zener", "SMAJ18A", SMA, {1: "VBAT", 2: "GND"}, "SMAJ18A")
 R("R7", "100k", "VBAT", "VBAT_ADC")
 R("R8", "10k", "VBAT_ADC", "GND")
@@ -65,7 +65,7 @@ def buck(u, part, out, sw, bst, parts):
     C(cin, "10u 50V", "VIN", C1206)
     C(cin2, "100n 50V", "VIN")
     C(cb, "100n 50V", bst, C0402, sw)
-    add(l, "Device:L", "4.7u 3A", "Inductor_SMD:L_Bourns-SRN4018", {1: sw, 2: out}, "SRN4018-4R7M")
+    add(l, "Device:L", "4.7u 2A", "Inductor_SMD:L_Bourns-SRN4018", {1: sw, 2: out}, "SRN4018-4R7M")
     C(co1, "22u 10V", out, C0805)
     C(co2, "22u 10V", out, C0805)
 
@@ -84,7 +84,7 @@ add("U4", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N8R2", "RF_Module:ESP3
     12: "I2C_SDA", 17: "I2C_SCL",
     4: "M1_MCU", 5: "M2_MCU", 6: "M3_MCU", 7: "M4_MCU",
     39: "VBAT_ADC", 38: "CURR_ADC", 23: "ESC_TELEM",
-    8: "GPS_TX", 9: "GPS_RX", 10: "RC_TX", 11: "RC_RX",
+    8: "GPS_RX", 9: "GPS_TX", 10: "RC_RX", 11: "RC_TX",
     31: "BUZZER", 24: "LED_RED", 25: "LED_BLUE", 37: "UART0_TX", 36: "UART0_RX"}, "ESP32-S3-WROOM-1-N8R2")
 C("C12", "22u 10V", "+3V3", C0805)
 C("C13", "100n", "+3V3")
@@ -119,9 +119,10 @@ for i in range(4):
     R(f"R{9 + i}", "47", f"M{i + 1}_MCU", f"M{i + 1}")
 R("R13", "1k", "CURR", "CURR_ADC")
 C("C21", "100n", "CURR_ADC")
-section("Receiver and GPS", "5 V supply, 3.3 V signals.")
-conn("J3", "RECEIVER", ["+5V", "GND", "RC_TX", "RC_RX"])
-conn("J4", "GPS", ["+5V", "GND", "GPS_TX", "GPS_RX", "I2C_SDA", "I2C_SCL"])
+# pin order of the ESC, receiver and GPS plugs follows the Betaflight connector standard
+section("Receiver and GPS", "5 V supply, 3.3 V signals. RX and TX are named from this board's side.")
+conn("J3", "RECEIVER", ["+5V", "GND", "RC_RX", "RC_TX"])
+conn("J4", "GPS", ["+5V", "GND", "GPS_RX", "GPS_TX", "I2C_SDA", "I2C_SCL"])
 section("Buzzer and lights", "D4 absorbs the kick from a magnetic buzzer when it switches off.")
 conn("J5", "BUZZER", ["+5V", "BUZ-"])
 add("Q1", "Transistor_FET:AO3400A", "AO3400A", "Package_TO_SOT_SMD:SOT-23", {1: "BUZ_G", 2: "GND", 3: "BUZ-"}, "AO3400A")
@@ -136,6 +137,10 @@ for d, r, name, src in (("D5", "R16", "GREEN", "+3V3"), ("D6", "R17", "BLUE", "L
 section("Mounting", "M3 holes, 30.5 x 30.5 mm, connected to ground.")
 for i in range(1, 5):
     add(f"H{i}", "Mechanical:MountingHole_Pad", "M3", "MountingHole:MountingHole_3.2mm_M3_Pad_Via", {1: "GND"})
+
+# added after routing, so it stays last: keeps the numbering in routing.ses valid
+section("USB-C", SECTIONS["USB-C"] + " R19 drains what leaks back through D2.")
+R("R19", "1k", "VBUS", "GND")
 
 POWER_FLAGS = ["GND", "VBUS", "VBAT", "VIN", "+5V", "+3V3"]
 POWER_SYMBOLS = {"GND": "GND", "+5V": "+5V", "+3V3": "+3V3"}

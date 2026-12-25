@@ -1549,7 +1549,7 @@
         (via "Via[0-3]_500:250_um" 1022278 -1031428
         )
       )
-      (net /GPS_TX
+      (net /GPS_RX
         (wire
           (path F.Cu 1600
             885292 -911282
@@ -1598,7 +1598,7 @@
         (via "Via[0-3]_500:250_um" 885292 -911282
         )
       )
-      (net /GPS_RX
+      (net /GPS_TX
         (wire
           (path B.Cu 1600
             1190738 -930575
@@ -1672,7 +1672,7 @@
           )
         )
       )
-      (net /RC_TX
+      (net /RC_RX
         (wire
           (path F.Cu 1600
             1081104 -1061381
@@ -1724,7 +1724,7 @@
           )
         )
       )
-      (net /RC_RX
+      (net /RC_TX
         (wire
           (path B.Cu 1600
             925862 -961560

@@ -161,6 +161,7 @@ def place():
 
 
 PLANES = {"GND": 2, "+3V3": 1}
+BY_HAND = {"R19": [("/VBUS", (-13.0, -2.27), (-12.84, -2.47))]}   # connected in finish(); its ground pad joins the top pour
 
 
 def fan_out(board):
@@ -192,6 +193,8 @@ def fan_out(board):
                    key=lambda p: p.GetSizeX() * p.GetSizeY())          # tightest pads choose first
     for pad in order:
         ref = pad.GetParentFootprint().GetReference()
+        if ref in BY_HAND:
+            continue
         if ref == "U4" and pad.GetNumber() == "41":                     # thermal pad has its own vias
             continue
         c, net = pad.GetPosition(), pad.GetNetname()
@@ -298,12 +301,24 @@ def finish():
         n.SetParent(board)
         board.Add(n)
         n.SetNet(board.FindNet(name))
+    for links in BY_HAND.values():
+        for net, a, b in links:
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pt(*a))
+            t.SetEnd(pt(*b))
+            t.SetWidth(MM(0.2))
+            t.SetLayer(pcbnew.F_Cu)
+            t.SetNet(board.FindNet(net))
+            board.Add(t)
     x0, y0, x1, y1 = EDGE
     inner = (x0 + 0.4, y0 + 0.4, x1 - 0.4, y1 - 0.4)
     zone(board, "GND", pcbnew.F_Cu, inner)
     zone(board, "GND", pcbnew.B_Cu, inner)
     for pad in board.FindFootprintByReference("J1").Pads():
         if pad.GetNumber() == "S1":              # USB shell tabs: solid copper for strength
+            pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    for ref in BY_HAND:
+        for pad in board.FindFootprintByReference(ref).Pads():
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     pour_power(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
