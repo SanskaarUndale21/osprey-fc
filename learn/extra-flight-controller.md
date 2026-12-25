@@ -1,4 +1,4 @@
-# Lesson 8: What a flight controller does
+# Extra: what a flight controller does
 
 A quadcopter cannot fly by itself. Four motors are never exactly equal, so it would flip over at once. A computer has to correct it hundreds or thousands of times per second.
 
@@ -28,4 +28,4 @@ For each axis, the correction is a sum of three parts:
 
 This project is the hardware. Firmware still has to be written or adapted.
 
-Next: [Exercises](09-exercises.md)
+Back to [the course](README.md)

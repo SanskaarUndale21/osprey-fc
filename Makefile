@@ -17,6 +17,9 @@ check:
 	kicad-cli sch erc --severity-error --exit-code-violations -o build/erc.rpt $(B).kicad_sch
 	kicad-cli pcb drc --severity-error --schematic-parity --exit-code-violations -o build/drc.rpt $(B).kicad_pcb
 	$(PY) tests/check_board.py
+	kicad-cli sch erc --severity-all --exit-code-violations -o build/practice_erc.rpt learn/practice/4-finished/practice.kicad_sch
+	kicad-cli pcb drc --severity-all --schematic-parity --exit-code-violations -o build/practice_drc.rpt learn/practice/4-finished/practice.kicad_pcb
+	$(PY) tests/check_docs.py
 
 fab:
 	mkdir -p fab/gerbers
@@ -33,6 +36,7 @@ images:
 	kicad-cli pcb render --side bottom -w 1500 --height 1500 --zoom 0.92 -o docs/images/board_bottom.png $(B).kicad_pcb
 	kicad-cli pcb render --rotate '-42,0,30' --perspective -w 1800 --height 1250 --zoom 0.72 --background opaque --quality high -o docs/images/board_angle.png $(B).kicad_pcb
 	$(PY) tools/doc_images.py
+	$(PY) tools/learn_images.py
 
 case:
 	openscad -q -D 'part="tray"' -o enclosure/tray.stl enclosure/case.scad

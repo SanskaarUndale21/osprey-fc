@@ -33,7 +33,7 @@ New to this? Start here:
 
 1. **[The circuit, piece by piece](docs/circuit.md)**: every part, in plain words
 2. **[The four layers](docs/layers.md)**: what is inside the board
-3. **[Circuit board design, from zero](learn/README.md)**: nine short lessons
+3. **[Learn PCB design in KiCad](learn/README.md)**: a full course by hand, no coding
 
 ![board map](docs/images/board_map.png)
 
@@ -89,7 +89,9 @@ Needs KiCad 9, and OpenSCAD for the case. The files in `hardware/` also open nor
 
 ## Learn
 
-**[Circuit board design, from zero](learn/README.md)**: nine short lessons, from voltage and current to sending a board for manufacture.
+**[Learn PCB design in KiCad, from zero](learn/README.md)**: a course done entirely with the mouse. You design a small board yourself and learn the thinking behind it: why one layer is ground, why some wires are thick, what goes where, and in which order.
+
+![practice board](learn/images/practice_3d.png)
 
 ## License
 
