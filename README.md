@@ -91,6 +91,8 @@ Needs KiCad 9, and OpenSCAD for the case. The files in `hardware/` also open nor
 
 **[Learn PCB design in KiCad, from zero](learn/README.md)**: a course done entirely with the mouse. You design a small board yourself and learn the thinking behind it: why one layer is ground, why some wires are thick, what goes where, and in which order.
 
+**[Part 2: build this whole flight controller yourself](learn/build-fc/README.md)**, block by block: USB, battery input, supplies, processor, sensors, motors, receiver, GPS, then placement, layers, routing, checks and first power-on. Board files frozen at each step let you compare or start in the middle.
+
 ![practice board](learn/images/practice_3d.png)
 
 ## License

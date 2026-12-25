@@ -11,6 +11,10 @@ All free.
 | When you ask "but why ground?" | [How to Achieve Proper Grounding](https://www.youtube.com/watch?v=ySuUZEjARPY) by Rick Hartley | A long, famous talk about return currents and layers |
 | Always | [PCB Editor manual](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html) | Every button explained |
 
+## Next in this course
+
+**[Part 2: build the whole flight controller](build-fc/README.md)**, block by block.
+
 ## A six-week plan
 
 | Week | Do |
@@ -19,7 +23,7 @@ All free.
 | 2 | Lessons 6 to 10. Finish the practice board with 0 errors |
 | 3 | Do it again from an empty project, without looking |
 | 4 | Lessons 11 to 13. Order it and solder it |
-| 5 | Lesson 14. Open Osprey in KiCad and find each decision on the board |
+| 5 | Start [part 2](build-fc/README.md): one block per day |
 | 6 | Design something small of your own |
 
 The third week matters most. The first time you follow; the second time you understand.

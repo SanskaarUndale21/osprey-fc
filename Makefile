@@ -19,6 +19,7 @@ check:
 	$(PY) tests/check_board.py
 	kicad-cli sch erc --severity-all --exit-code-violations -o build/practice_erc.rpt learn/practice/4-finished/practice.kicad_sch
 	kicad-cli pcb drc --severity-all --schematic-parity --exit-code-violations -o build/practice_drc.rpt learn/practice/4-finished/practice.kicad_pcb
+	$(PY) tools/fc_course.py --check
 	$(PY) tests/check_docs.py
 
 fab:
@@ -37,6 +38,7 @@ images:
 	kicad-cli pcb render --rotate '-42,0,30' --perspective -w 1800 --height 1250 --zoom 0.72 --background opaque --quality high -o docs/images/board_angle.png $(B).kicad_pcb
 	$(PY) tools/doc_images.py
 	$(PY) tools/learn_images.py
+	$(PY) tools/fc_course.py
 
 case:
 	openscad -q -D 'part="tray"' -o enclosure/tray.stl enclosure/case.scad

@@ -8,7 +8,14 @@ You will design this board yourself:
 
 It takes 5 V in, gives 3.3 V out, and has a button that lights an LED. It has only eight parts, but it uses every step that a big board uses. The big example is the [Osprey FC](../README.md) drone board in this repository.
 
-## The path
+## Two parts
+
+| | You build | You learn |
+|---|---|---|
+| **Part 1**, this page | a small practice board, 8 parts | how to use KiCad and how designers think |
+| **[Part 2: the whole flight controller](build-fc/README.md)** | the real Osprey FC, 67 parts, block by block | USB, battery, supplies, processor, sensors, motors, GPS, placement, 4 layers, routing, checking, ordering, first power-on |
+
+## The path of part 1
 
 ![steps](images/steps.png)
 
@@ -31,6 +38,8 @@ It takes 5 V in, gives 3.3 V out, and has a button that lights an LED. It has on
 | [15. Exercises](15-exercises.md) | Did I understand it? (With answers) |
 | [16. Cheat sheet and A to Z](16-cheat-sheet.md) | What was that shortcut or word again? |
 | [17. Courses and videos](17-courses.md) | Where do I go next? |
+
+**Then go on to [part 2: build the whole flight controller](build-fc/README.md).**
 
 Extra: [what a flight controller does](extra-flight-controller.md).
 
