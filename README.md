@@ -19,6 +19,10 @@
 | Other connectors | Receiver, GPS with compass, buzzer |
 | Mounting | Standard 30.5 x 30.5 mm drone pattern, M3 |
 
+## The matching motor controller
+
+**[Osprey ESC](https://github.com/SanskaarUndale21/osprey-esc)** is the board that drives the four motors. It has the same screw pattern and the same 8-pin plug in the same order (J2 here, J3 there), so the two stack and join with one straight cable. The ESC takes a **3S or 4S** battery, while this board alone also accepts 2S.
+
 ## Status
 
 The design is complete and passes every automated check: electrical rules, design rules with 0 errors, all 67 parts matching between schematic and board, and 23 project-specific checks. The chips' pins and ratings were also [compared with their datasheets](docs/design.md#datasheet-review-december-2026). Manufacturing files are generated.

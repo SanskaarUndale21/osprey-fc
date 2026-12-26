@@ -8,7 +8,7 @@ Tell four motors how fast to spin, and hear back how much current they use.
 
 ## How it works
 
-One 8-wire plug goes to the **ESC** (electronic speed controller), the board with the big transistors.
+One 8-wire plug goes to the **ESC** (electronic speed controller), the board with the big transistors. There is a matching one for this board, with its own lessons: [Osprey ESC](https://github.com/SanskaarUndale21/osprey-esc).
 
 | Pin | Name | Meaning |
 |---|---|---|
