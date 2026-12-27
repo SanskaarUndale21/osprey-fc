@@ -44,4 +44,9 @@ case:
 	openscad -q -D 'part="tray"' -o enclosure/tray.stl enclosure/case.scad
 	openscad -q -D 'part="lid"' -o enclosure/lid.stl enclosure/case.scad
 
-.PHONY: board check fab images case
+.PHONY: board check fab images case video
+
+# docs/video: about 20 minutes, needs ffmpeg
+video:
+	/usr/bin/python3 tools/video.py frames
+	/usr/bin/python3 tools/video.py film

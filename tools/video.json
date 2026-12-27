@@ -1,0 +1,30 @@
+{
+  "name": "osprey_fc", "board": "hardware/osprey_fc.kicad_pcb", "schematic": "hardware/osprey_fc.kicad_sch", "zoom": 0.74,
+  "intro": [
+    ["Osprey FC", "A drone flight controller, designed in KiCad"],
+    ["The brain of the drone", "It feels the tilt and decides how fast each motor turns"]
+  ],
+  "sheets": [{
+    "file": "hardware/osprey_fc.kicad_sch", "title": "1. The schematic", "text": "Which part connects to which. Every box has one job.",
+    "blocks": [
+      ["Power input", "Battery or USB, whichever is higher. D3 swallows voltage spikes."],
+      ["5 V supply", "Turns battery voltage into 5 V for the receiver, GPS and buzzer"],
+      ["3.3 V supply", "Makes 3.3 V for the processor and the sensors"],
+      ["USB-C", "To load the program and change settings"],
+      ["Processor", "ESP32-S3: reads the sensors and commands the motors", 64],
+      ["Motion sensor", "Feels turning and tilting"],
+      ["Barometer", "Measures air pressure, which gives the height"],
+      ["Motors (4-in-1 ESC)", "One plug to the ESC: battery, ground, current, telemetry, motors 1 to 4"],
+      ["Receiver and GPS", "Plugs for the radio receiver and the GPS"]
+    ]}],
+  "routing": {
+    "start": ["2. The board", ["The parts are in place.", "Thin lines show what still", "has to be connected."]],
+    "wires": ["3. Routing", ["Red wires run on the top,", "blue ones on the bottom.", "Yellow dots join the layers."]],
+    "layers": [
+      ["Layer 1: top", ["Parts and wires.", "The free space is filled", "with ground."]],
+      ["Layer 2: ground", ["One solid sheet: the way back", "for every signal."]],
+      ["Layer 3: power", ["A solid sheet of 3.3 V", "reaches every chip."]],
+      ["Layer 4: bottom", ["The wires that did not", "fit on top."]]
+    ]},
+  "end": ["Osprey FC", "Open source. Animated from the KiCad files. Not built or tested yet."]
+}

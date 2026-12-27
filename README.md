@@ -4,6 +4,10 @@
 
 [![CI](https://github.com/SanskaarUndale21/osprey-fc/actions/workflows/ci.yml/badge.svg)](https://github.com/SanskaarUndale21/osprey-fc/actions/workflows/ci.yml)
 
+[![video: the board turning in 3D](docs/video/preview.gif)](docs/video/osprey_fc.mp4)
+
+**[Watch the video](docs/video/osprey_fc.mp4)** (about a minute, no sound): the board in 3D, the schematic box by box, the routing wire by wire, the four layers.
+
 ![board](docs/images/board_angle.png)
 
 ## What is on it
